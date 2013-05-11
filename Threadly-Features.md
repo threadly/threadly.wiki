@@ -1,0 +1,22 @@
+## Overview
+Threadly is a collection of utilities to help in concurrent development.  Those tools range from utilities used in the actual code, to utilities in helping to make the code produced more testable.  It is particularly useful for switching existing concurrent code and getting it under test.
+
+## Notable Unit Test Tools
+* TestablePriorityScheduler - Probably the largest gem in the tool kit.  This scheduler is designed to take blocking and concurrent code and make it more controllable.  It only allows one thread to execute at any given time.  In addition threads are progressed forward by .tick() calls to the scheduler.
+
+It relies on any code that performs blocking uses an injectable LockFactory, then when under test TestablePriorityScheduler can be provided as the lock factory.  When actions like .wait .sleep occur on locks that the testable scheduler produced it will yield those threads and give control to other threads.
+
+* TestCondition - often times in doing unit test for asynchronous operations you have to wait for a condition to be come true.  This class gives a way to easily wait for those conditions to be true, or throw an exception if they do not happen after a given timeout.  The implementation of TestRunnable gives a good example of how this can be used.
+
+* TestRunnable - a runnable structure that has common operations already implemented.  It gives two functions handleRunStart and handleRunFinish to allow people to optionally override to provide any test specific operation which is necessary.  You can see many examples in our own unit test code of how we are using this.
+
+## Notable Concurrency Tools
+* PriorityScheduledExecutor - Another thread pool, but often times could be a better fit than using java.util.concurrent.ScheduledThreadPoolExecutor.  It offers a few advantages and disadvantages.  Often times it can be better performing, or at least equally performing.
+
+It does not handle any futures, nor does it implement ScheduledExecutorService by the default.  If that functionality is necessary you have to wrap it in "ConcurrentSimpleSchedulerWrapper", but even then a few functions are not implemented due to wanting to keep the original implementation very lean and efficient.
+
+It removes tasks much easier than ScheduledThreadPoolExecutor, by allowing you to just provide the original runnable, instead of requiring you to cast the future that was originally provided.
+
+It offers the ability to submit tasks with a given priority.  Low priority tasks will be less aggressive about making new threads, thus taking better advantage of it being a thread pool if the execution time does not have to be very precise.  Using multiple priorities also reduces lock contention for higher priority tasks.
+
+The other large difference compared to ScheduledThreadPoolExecutor is that the pool size is dynamic.  In ScheduledThreadPoolExecutor you can only provide one size, and that pool can not grow or shrink.  In this implementation you have a core size, max size, and workers can be expired if they are no longer used.
