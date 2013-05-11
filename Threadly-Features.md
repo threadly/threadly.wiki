@@ -1,5 +1,5 @@
 ## Overview
-Threadly is a collection of utilities to help in concurrent development.  Those tools range from utilities used in the actual code, to utilities in helping to make the code produced more testable.  It is particularly useful for switching existing concurrent code and getting it under test.
+Threadly is a collection of utilities to help in concurrent development.  Those tools range from utilities used in the actual code, to utilities in helping to make the code produced more testable.  This library is particularly useful for getting legacy concurrent code under unit test.
 
 ## Notable Unit Test Tools
 * TestablePriorityScheduler - Probably the largest gem in the tool kit.  This scheduler is designed to take blocking and concurrent code and make it more controllable.  It only allows one thread to execute at any given time.  In addition threads are progressed forward by .tick() calls to the scheduler.
