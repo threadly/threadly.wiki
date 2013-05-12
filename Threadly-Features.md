@@ -1,6 +1,8 @@
 ## Overview
 Threadly is a collection of utilities to help in concurrent development.  Those tools range from utilities used in the actual code, to utilities in helping to make the code produced more testable.  This library is particularly useful for getting legacy concurrent code under unit test.
 
+***
+
 ## Notable Unit Test Tools
 * TestablePriorityScheduler - Probably the largest gem in the tool kit.  This scheduler is designed to take blocking and concurrent code and make it more controllable.  It only allows one thread to execute at any given time.  In addition threads are progressed forward by .tick() calls to the scheduler.
 
@@ -9,6 +11,8 @@ It relies on any code that performs blocking uses an injectable LockFactory, the
 * TestCondition - often times in doing unit test for asynchronous operations you have to wait for a condition to be come true.  This class gives a way to easily wait for those conditions to be true, or throw an exception if they do not happen after a given timeout.  The implementation of TestRunnable gives a good example of how this can be used.
 
 * TestRunnable - a runnable structure that has common operations already implemented.  It gives two functions handleRunStart and handleRunFinish to allow people to optionally override to provide any test specific operation which is necessary.  You can see many examples in our own unit test code of how we are using this.
+
+***
 
 ## Notable Concurrency Tools
 * PriorityScheduledExecutor - Another thread pool, but often times could be a better fit than using java.util.concurrent.ScheduledThreadPoolExecutor.  It offers a few advantages and disadvantages.  Often times it can be better performing, or at least equally performing.
