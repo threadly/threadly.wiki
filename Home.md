@@ -14,3 +14,4 @@ Then you will need to get the compiled code via one of these methods:
 
 ### General information about Threadly:
 * [Threadly Features](https://github.com/jentfoo/threadly/wiki/Threadly-Features)
+* [Common branch descriptions](https://github.com/jentfoo/threadly/wiki/Common-branch-descriptions)
