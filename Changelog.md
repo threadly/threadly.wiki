@@ -1,0 +1,5 @@
+### 0.2 Release - May 20th 2013
+The initial artifact was accidentally compiled with openJDK 1.7 (still new to releasing artifacts to maven central).  The artifacts on Jenkins however were built correctly, it was only the maven central artifacts which were incorrect.  There were also some unit tests that were less than reliable.  This release improved those unit tests, as well as released the artifacts with java 1.6 class files.  No other defects have been found since the 0.1 release.
+
+### 0.1 Release - May 14th 2013
+This is the initial release.  It includes a start to many of the basic features I want to exist within Threadly.  These features range from thread pools and concurrent structures, to testing utilities.  Visit the [features page](https://github.com/jentfoo/threadly/wiki/Threadly-Features) for an overview.
