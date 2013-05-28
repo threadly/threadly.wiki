@@ -16,4 +16,5 @@ Then you will need to get the compiled library jar via one of these methods (in 
 ### General information about Threadly:
 * [Changelog history](https://github.com/jentfoo/threadly/wiki/Changelog)
 * [Threadly Features](https://github.com/jentfoo/threadly/wiki/Threadly-Features)
+* [Implementation examples with threadly](https://github.com/jentfoo/threadly/wiki/Examples-using-Threadly)
 * [Common branch descriptions](https://github.com/jentfoo/threadly/wiki/Common-branch-descriptions)
