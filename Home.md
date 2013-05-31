@@ -3,7 +3,7 @@ Welcome to the threadly wiki!
 ***
 
 ### How to get started with Threadly:
-* [Latest stable javadoc](http://jentfoo.github.io/threadly/javadocs/0.2/index.html)
+* [Latest stable javadoc](http://jentfoo.github.io/threadly/javadocs/0.3/index.html)
 
 Then you will need to get the compiled library jar via one of these methods (in decreasing order of stability):
 * [Downloading the latest stable release](https://github.com/jentfoo/threadly/wiki/Downloading-and-getting-the-latest-stable-release)
