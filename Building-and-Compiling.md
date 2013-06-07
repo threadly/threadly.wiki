@@ -1,7 +1,7 @@
 Threadly uses gradle to handle it's building, unit testing, and javadoc generation.  This should make compiling on your own system very easy.
 
 * Checkout the latest code from git:
-> git clone git@github.com:jentfoo/threadly.git
+> git clone git@github.com:threadly/threadly.git
 
 * Use this documentation to download and install gradle: http://www.gradle.org/get-started
 
