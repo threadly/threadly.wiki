@@ -10,7 +10,7 @@ This fractal builds the Mandelbrot, this one was chosen because it's such a good
 It uses the Threadly CallableDistributor to submit a job for each line of pixels to produce the image.  Once all callables have been submitted, it then requests the results for each line of pixels and copies that int[] into one which will represent the entire image.  Threadly makes this task simple because the results are provided via a key to indicate which line of pixels were produce.  It also makes it simple in that Threadly handles all the blocking and checking for when a given result line is done.  Thus allowing us to get all the results in order, even if they were not completed in order.
 
 ### How to use ThreadlyFractal
-Once you have the code checked out, and compiled using gradle (via the [same methods for threadly described here, just different repo](https://github.com/jentfoo/threadly/wiki/Building-and-Compiling)).  The application can be run by using the command: 
+Once you have the code checked out, and compiled using gradle (via the [same methods for threadly described here, just different repo](https://github.com/threadly/threadly/wiki/Building-and-Compiling)).  The application can be run by using the command: 
 `java -cp build/libs/Threadly_Examples.jar org.threadly.examples.fractals.ThreadlyFractal`
 
 Once the application starts, you can click and hold as you move the mouse to select an area of the fractal to zoom into.  You can right click to reset to the full view of the fractal.
