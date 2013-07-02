@@ -1,3 +1,13 @@
+### 0.4 Release - July 2nd 2013
+This was an even release and contained mostly bug fixes.  It does provide some small improvements beyond bug fixes though.  The bug fixes are listed first, and the additions are at the bottom of the list.
+* Fixed rare issue where one task could starve out other tasks in the thread pool.
+* Fixed issues with the ConcurrentArrayList Iterator and ListIterator not matching the java.util version exactly
+* Fixed ConcurrentArrayList equals and hashCode implementation
+* Improved performance of the ConcurrentArrayList in certain situations (addAll operations, repositions which have no effect, etc)
+* Implemented invokeAny in ScheduledExecutorService wrapper
+* Added PrioritySchedulerStatisticTracker, this class extends PriorityScheduledExecutor, and can be used for troubleshooting and performance tuning when using the PriorityScheduledExecutor. It is not designed to be used in the normal case (although it can be, it just incurs a performance impact), but can be a very valuable tool as a drop in replacement for debugging.
+* Added ExecutorLimiter and PrioritySchedulerLimiter so that one thread pool can be used by different areas of code can easily have different levels of concurrency. Thus allowing for greater thread control and better usage of thread pools across your application.
+
 ### 0.3 Release - May 30th 2013
 This is a pretty dramatic upgrade.  It includes a ton of new functionality.  It also has a lot of performance improvements and bug fixes.  Changes to take note of:
 * Removed SynchronizedDynamicDelayQueue implementation and interface...which has been replaced by a completely new implementation just called "DynamicDelayQueue".  This implementation is better performing, implements the BlockingQueue interface...I saw no reason to keep the old method, we likely will never need more than one implementation of this type of structure.
