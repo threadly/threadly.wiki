@@ -1,5 +1,5 @@
 ### 0.4 Release - July 2nd 2013
-This was an even release and contained mostly bug fixes.  It does provide some small improvements beyond bug fixes though.  The bug fixes are listed first, and the additions are at the bottom of the list.
+This was an even release version (see version guide) and as such contained mostly bug fixes.  It does provide some small improvements beyond bug fixes though.  The bug fixes are listed first, and the additions are at the bottom of the list.
 * Fixed rare issue where one task could starve out other tasks in the thread pool.
 * Fixed issues with the ConcurrentArrayList Iterator and ListIterator not matching the java.util version exactly
 * Fixed ConcurrentArrayList equals and hashCode implementation
