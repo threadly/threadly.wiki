@@ -1,3 +1,9 @@
+### 0.5 Release - July 19th 2013
+* Added ability for threads running in sub pools to be named (so you can understand the division in thread dumps)
+* Changed to ListenerFuture, which extends futures but allows for listening for future completion
+* Expanded scheduler interfaces to submit runnable with provided result
+* Minor performance improvements for code to aid in unit testing
+
 ### 0.4 Release - July 2nd 2013
 This was an even release version (see version guide) and as such contained mostly bug fixes.  It does provide some small improvements beyond bug fixes though.  The bug fixes are listed first, and the additions are at the bottom of the list.
 * Fixed rare issue where one task could starve out other tasks in the thread pool.
