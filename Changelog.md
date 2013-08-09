@@ -1,3 +1,11 @@
+### 0.6 Release - August 9th 2013
+* Fixed issue #34 where a low qty of low priority tasks could get unfair advantage over large qty's of high priority tasks
+* Fixed issue where TaskExecutorDistributor workers may quit with waiting tasks after one of the tasks throws an exception
+* Added SimpleSchedulerLimiter to the collection of Limiters
+* Expanded TaskSchedulerDistributor and TaskExecutorDistributor, notably to include handling futures now
+* Changed SimpleSchedulerInterface to be a ton simpler, and added SubmitterSchedulerInterface which extends SimpleSchedulerInterface **This change is possible to break current implementations depending on SimpleSchedulerInterface**
+* Moved Limiters into their own package **This change is also possible to break current implementations dependent on the limiters**
+
 ### 0.5 Release - July 19th 2013
 * Added ability for threads running in sub pools to be named (so you can understand the division in thread dumps)
 * Changed to ListenerFuture, which extends futures but allows for listening for future completion
