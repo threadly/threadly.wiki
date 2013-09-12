@@ -1,3 +1,15 @@
+### 0.7 Release - September 12th 2013
+* More performance improvements in the PriorityScheduledExecutor and with handling Future's.  This is the best performing threadly release yet.
+* Fixed a small issue when constructing a CallableDistributor, TaskSchedulerDistributor, or TaskExecutorDistributor where you construct with a higher parallelism value than the max thread count.  This previously would have thrown an IllegalArgumentException.  This is now fixed (although I will admit that there is limited value in constructing one with a higher parallelism value than the pool's thread count).
+* Fixed issue #40 where setting a listener may never complete.
+* Fixed/Improved the PriorityScheduledExecutorServiceWrapper implementation to more closely match the java.util.concurrent.ScheduledExecutorService definition that Java has defined.
+* Fixed a condition when you cancel through a Future returned from a sub pool (aka Limiters), that it may have returned true when it was actually unable to cancel the task.
+* Changed PriorityScheduledExecutor shutdown to just stop accepting new tasks, and then shutdown after all tasks have finished.  shutdownNow() has been created which will behave the same as the old shutdown() behavior did.
+* General code quality improvements, a little reduced duplication and better unit testing
+* Renamed ConcurrentSimpleSchedulerWrapper to ScheduledExecutorServiceWrapper **This is a non-backwards compatible change for anyone dependent on ConcurrentSimpleSchedulerWrapper**....this name makes a lot more sense to me considering what it actually does.
+* Cleaned up several public classes which should just have default visibility (should not impact anyone, but if so let me know)
+* Moved the Interface for "ConsumerIterator" to a top level class under org.threadly.concurrent.collections instead of hiding it as an inner class to DynamicDelayQueue **This is a non-backwards compatible change for anyone using the ConsumerIterator**
+
 ### 0.6 Release - August 9th 2013
 * Fixed issue #34 where a low qty of low priority tasks could get unfair advantage over large qty's of high priority tasks
 * Fixed issue where TaskExecutorDistributor workers may quit with waiting tasks after one of the tasks throws an exception
