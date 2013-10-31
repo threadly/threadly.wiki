@@ -1,3 +1,14 @@
+### 0.8 Release - October 31st 2013
+* Fixed issue #43, which can cause high cpu usage if a running task thread is interrupted.
+* Added a small, and simple call to the PriorityScheduledExecutor so that you can get the qty of waiting, and scheduled tasks.
+* Added the ability to make sure that a specific key given to the TaskExecutorDistributor or TaskSchedulerDistributor will not starve other keys if the tasks are given to it faster than it can actually run them.  This comes with some performance hits (but only when using the new optional parameter, and this is of course a backwards compatible change).
+* Added a very simple "Profiler" to help in quick debugging of performance issues within your application.  It takes collects data over time, and returns you information on a per thread basis, as well as the entire VM.
+* Moved NoThreadScheduler from package org.threadly.test.concurrent to just org.threadly.concurrent.  This seems to make more sense because I found it has more use in general than just in unit testing.  **This is a non-backwards compatible change**
+* NoThreadScheduler now returns ListenableFuture's instead of just basic Future's
+* Submitted callables can now be removed from the PriorityScheduledExecutor thread pool
+* Tasks submitted through Limiters are now able to be removed from the PriorityScheduledExecutor (but not necessarily other thread pool implementations)
+* Up to almost 87% unit test coverage!  This is due to a low amount of code duplication, and really through and complete unit tests.  This number has only gone up between each release, and I plan to keep it very high going forward.
+
 ### 0.7 Release - September 12th 2013
 * More performance improvements in the PriorityScheduledExecutor and with handling Future's.  This is the best performing threadly release yet.
 * Fixed a small issue when constructing a CallableDistributor, TaskSchedulerDistributor, or TaskExecutorDistributor where you construct with a higher parallelism value than the max thread count.  This previously would have thrown an IllegalArgumentException.  This is now fixed (although I will admit that there is limited value in constructing one with a higher parallelism value than the pool's thread count).
