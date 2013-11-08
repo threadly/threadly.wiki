@@ -1,6 +1,6 @@
 We have an entire repo which contains examples of using the Threadly library.  Check out the github page, and download the source for those examples here: [https://github.com/threadly/threadly_examples](https://github.com/threadly/threadly_examples)
 
-You can also download the automatically compiled jar from our CloudBees ci page here: [https://threadly.ci.cloudbees.com/view/Threadly/job/ThreadlyExamples](https://threadly.ci.cloudbees.com/view/Threadly/job/ThreadlyExamples)
+You can also download the automatically compiled jar from our CloudBees ci page here: [https://threadly.ci.cloudbees.com/view/Threadly/job/ThreadlyExamples](https://threadly.ci.cloudbees.com/view/Threadly/job/Threadly_Examples)
 
 If there are ever any questions or problems with the examples, feel free to submit issues under the Threadly project for them.  The wiki and issues have been disabled for threadly_examples because those should all be done here.  The only reason the repositories are split is to keep the code separate.
 
