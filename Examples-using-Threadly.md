@@ -20,7 +20,7 @@ This is a simple application which tests if a number (or possibly multiple numbe
 
 There is little unique about using threadly in this design, it just shows a simple example of submission of runnables and callables, and looking for the first result.
 
-### How to use threadl PrimeTester
+### How to use threadly PrimeTester
 Once you have the code checked out, and compiled using gradle (via the [same methods for threadly described here, just different repo](https://github.com/threadly/threadly/wiki/Building-and-Compiling)).  The application can be run by using the command: 
 `java -cp build/libs/Threadly_Examples.jar org.threadly.examples.prime.PrimeTester [number] [number] [number]...`
 
