@@ -1,3 +1,14 @@
+### 0.9 Release - December 24th 2013
+* Dramatic improvements to the content and formatting of the javadocs.
+* Implemented scheduleAtFixedRate in the PriorityScheduledExecutorServiceWrapper.  I was dragging my feet at implementing this because the Threadly design makes this rather inefficient due to gaining efficiency in other areas.  I decided that an inefficient implementation was better than none, so it is now implemented (but be aware that it would be much better to use scheduleWithFixedDelay if possible).
+* Added "FutureUtils" class, which right now only has one function basically (to block until a collection of futures all complete).
+* Split apart the interface SubmitterSchedulerInterface into a sub interface SubmitterExecutorInterface.  SubmitterSchedulerInterface extends the new interface, so this is a backwards compatible change.
+* New class called "ExecutorWrapper" which allows you to turn a simple Executor into an implementation of SubmitterExecutorInterface.
+* ExecutorLimiter now implements SubmitterExecutorInterface instead of just Executor now.  This also is a backwards compatible change.
+* Improvements and fixes to the PrioritySchedulerStatisticTracker
+* Improvements to Profiler and unit tests for profiler (but no notable features new features or bug fixes)
+* The improvements to the profiler allowed a new class "ControlledThreadProfiler" which allows the user to control exactly which threads should be profiled.
+
 ### 0.8 Release - October 31st 2013
 * Fixed issue #43, which can cause high cpu usage if a running task thread is interrupted.
 * Added a small, and simple call to the PriorityScheduledExecutor so that you can get the qty of waiting, and scheduled tasks.
