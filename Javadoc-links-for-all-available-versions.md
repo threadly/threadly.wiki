@@ -1,17 +1,22 @@
+Version 0.9 is located at:
+[http://threadly.github.io/threadly/javadocs/0.9/index.html](http://threadly.github.io/threadly/javadocs/0.9/index.html)
+
+Version 0.8 is located at:
+[http://threadly.github.io/threadly/javadocs/0.8/index.html](http://threadly.github.io/threadly/javadocs/0.8/index.html)
+
+Version 0.7 is located at:
+[http://threadly.github.io/threadly/javadocs/0.7/index.html](http://threadly.github.io/threadly/javadocs/0.7/index.html)
+
 Version 0.6 is located at:
 [http://threadly.github.io/threadly/javadocs/0.6/index.html](http://threadly.github.io/threadly/javadocs/0.6/index.html)
 
 Version 0.5 is located at:
 [http://threadly.github.io/threadly/javadocs/0.5/index.html](http://threadly.github.io/threadly/javadocs/0.5/index.html)
 
-Version 0.4 is located at:
-[http://threadly.github.io/threadly/javadocs/0.4/index.html](http://threadly.github.io/threadly/javadocs/0.4/index.html)
+Javadocs are no longer hosted for old versions:
+0.4
+0.3
+0.2
+0.1
 
-Version 0.3 is located at:
-[http://threadly.github.io/threadly/javadocs/0.3/index.html](http://threadly.github.io/threadly/javadocs/0.3/index.html)
-
-Version 0.2 is located at:
-[http://threadly.github.io/threadly/javadocs/0.2/index.html](http://threadly.github.io/threadly/javadocs/0.2/index.html)
-
-Version 0.1 is located at:
-[http://threadly.github.io/threadly/javadocs/0.1/index.html](http://threadly.github.io/threadly/javadocs/0.1/index.html)
+If you need javadocs which are no longer hosted, those are published as artifacts, and can be downloaded from maven central.
