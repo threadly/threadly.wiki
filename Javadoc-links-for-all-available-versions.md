@@ -19,4 +19,4 @@ Javadocs are no longer hosted for old versions:
 0.2
 0.1
 
-If you need javadocs which are no longer hosted, those are published as artifacts, and can be downloaded from maven central.
+If you need javadocs which are no longer hosted, you can get them from the github releases page here: [https://github.com/threadly/threadly/releases](https://github.com/threadly/threadly/releases).  They can also be downloaded as artifacts from maven central.
