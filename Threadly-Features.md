@@ -3,17 +3,6 @@ Threadly is a collection of utilities to help in concurrent development.  Those 
 
 ***
 
-## Concurrent Unit Test Tools
-* TestablePriorityScheduler - Probably the largest gem in the tool kit.  This scheduler is designed to take blocking and concurrent code and make it more controllable.  It only allows one thread to execute at any given time.  In addition threads are progressed forward by .tick() calls to the scheduler.
-
-It relies on any code that performs blocking uses an injectable LockFactory, then when under test TestablePriorityScheduler can be provided as the lock factory.  When actions like .wait .sleep occur on locks that the testable scheduler produced it will yield those threads and give control to other threads.
-
-* TestCondition - often times in doing unit test for asynchronous operations you have to wait for a condition to be come true.  This class gives a way to easily wait for those conditions to be true, or throw an exception if they do not happen after a given timeout.  The implementation of TestRunnable gives a good example of how this can be used.
-
-* TestRunnable - a runnable structure that has common operations already implemented.  It gives two functions handleRunStart and handleRunFinish to allow people to optionally override to provide any test specific operation which is necessary.  You can see many examples in our own unit test code of how we are using this.
-
-***
-
 ## General Concurrency Tools
 * PriorityScheduledExecutor - Another thread pool, but often times could be a better fit than using java.util.concurrent.ScheduledThreadPoolExecutor.  It offers a few advantages and disadvantages.  Often times it can be better performing, or at least equally performing.
 
@@ -27,7 +16,7 @@ It offers the ability to submit tasks with a given priority.  Low priority tasks
 
 The other large difference compared to ScheduledThreadPoolExecutor is that the pool size is dynamic.  In ScheduledThreadPoolExecutor you can only provide one size, and that pool can not grow or shrink.  In this implementation you have a core size, max size, and workers can be expired if they are no longer used.
 
-* ExecutorLimiter and PrioritySchedulerLimiter - These are designed so you can control the amount of concurrency in different parts of code, while still taking maximum benefit of having one large thread pool.
+* ExecutorLimiter, SchedulerLimiter and PrioritySchedulerLimiter - These are designed so you can control the amount of concurrency in different parts of code, while still taking maximum benefit of having one large thread pool.
 
 The design is such so that you create one large pool, and then wrap it in one of these two wrappers.  You then pass the wrapper to your different parts of code.  It relies on the large pool in order to actually get a thread, but this prevents any one section of code from completely dominating the thread pool.
 
@@ -36,3 +25,10 @@ The design is such so that you create one large pool, and then wrap it in one of
 * CallableDistributor allows you to execute callables with a given key.  All callables with the same key will never run concurrently (using TaskExecutorDistributor as the back end).  Then another thread can easily reap the results from those callables by requesting them via known keys.
 
 * ConcurrentArrayList is a thread safe array list that also implements a Dequeue.  It may be better performing than a CopyOnWriteArrayList depending on what the use case is.  It is able to avoid copies for some operations, primarily adding and removing from the ends of a list (and can be tuned for the specific application to possibly make copies very rare).
+
+***
+
+## Concurrent Unit Test Tools
+* TestCondition - often times in doing unit test for asynchronous operations you have to wait for a condition to be come true.  This class gives a way to easily wait for those conditions to be true, or throw an exception if they do not happen after a given timeout.  The implementation of TestRunnable gives a good example of how this can be used.
+
+* TestRunnable - a runnable structure that has common operations already implemented.  It gives two functions handleRunStart and handleRunFinish to allow people to optionally override to provide any test specific operation which is necessary.  You can see many examples in our own unit test code of how we are using this.
