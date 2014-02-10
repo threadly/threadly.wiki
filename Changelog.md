@@ -1,3 +1,30 @@
+### 1.0.0 Release - February 10th 2013
+Because we are trying to get a lot more stable API for the 1.0.0 release we actually ended up changing more than expected.  We focused on simplifying things, and removed a bunch of things we don't think makes sense to support.  We wanted to go ahead and do this now, otherwise we would have to wait till a 2.0.0 release to do these changes.  If for any reason we were incorrect and others found any of the removed features/classes useful, **PLEASE** let us know via an issue so that we can add those features back.
+
+Improvements included in this release:
+* Fixed issue #54 where tasks could be blocked indefinitely after increasing the max pool size (under very specific conditions).
+* Fixed minor issue where adding or rescheduling a task _may_ be unfairly queued with very large amounts of waiting tasks.  This was an extremely rare race condition, and has not been seen or reported, but was theoretically possible.
+* Fixed issue in NoThreadScheduler where you may not be able to remove a recurring task concurrently if the task is currently running.
+* Fixed issue in NoThreadScheduler where you can not remove a task if it is submitted from a Limiter.
+* Fixed issue in NoThreadScheduler where you can not remove callables.
+* Unit test improvements (reliability and code coverage, over 91% coverage now!)
+* Lots of javadoc improvements.  Better descriptions, as well as fixes for minor details that were incorrect.
+* Improved accuracy for scheduled task execution when there is a very high quantity of tasks, with short scheduled delays.
+* Removed the ability to construct a non-thread safe NoThreadScheduler.  If your using the constructor which accepts a boolean, just remove this argument **This is a non-backwards compatible change**.  I did this because I decided to simplify the code and always have the NoThreadScheduler able to accept submission/removal calls from any thread.  So they are always thread safe now.  I figure that the extra overhead of synchronizing is probably minimal in the other case (since the lock should not be under contention).
+* Removed the "CallableDistributor".  This was created before Threadly had first class support for futures.  Now that it has full support for futures, you can just use a HashMap, or a blocking queue, or something similar to very easily (and more efficiently) produce the same behavior.  **This is a non backwards compatible change**.  I removed this because now that we have future support, it seemed unlikely anyone would want to use it.  But if anyone likes this feature for some reason please post an issue and let us know (always easy to bring back).
+* Removed the TestablePriorityScheduler and infrastructure.  This dramatically simplified and reduced the code.  Because this was very difficult to implement for (any time you do anything that blocks you must consider it), I decided it likely would be too hard for others to use in complicated software.  So I decided to remove it.  **This is a non-backwards compatible change**  The following were removed:
+  * **VirtualLock**
+  * **VirtualRunnable**
+  * **VirtualCallable**
+  * **TestablePriorityScheduler**
+* Dramatically simplified the limiter implementations, as well as provided performance improvements.  They no longer are dependent on the FutureFuture and FutureListernableFuture implementations which require a future to be provided later.  Instead they just construct a ListernableFutureTask and use that for the entire runnable lifecycle.  This reduced code and simplified a lot of things.  This also allowed us to combine two classes into one.  **This is a non-backwards compatible change** SimpleSchedulerLimiter and SubmitterSchedulerLimiter both combined into a single class "SchedulerLimiter".  This new class only requires a "SimpleSchedulerInterface" implementation at construction.  PrioritySchedulerLimiter's changes are fully backwards compatible.
+* Because FutureFuture and FutureListernableFuture are no longer needed within threadly, they were removed.  They are difficult to use correctly (particularly around canceling), and as we found in the Limiter's there was a much simpler implementation once we avoided those classes.  Because we no longer needed them, and because they are likely hard and have little value for everyone else we decided to remove them before the 1.0.0 release **This is a non-backwards compatible change**
+* Added call getCurrentRunningCount to the PriorityScheduledExecutor (so you don't have to use the statistic tracker for just this one simple value).
+* Renamed The PrioritySchedulerStatisticTracker getCurrentlyRunningCount to getCurrentRunningCount **This is a non-backwards compatible change** but should be pretty minor since it only affects people using the statistic tracker, and is a simple two character removal.
+* Renamed PrioritySchedulerStatisticTracker get[High/Low]PriorityThreadReusePercent to get[High/Low]PriorityThreadAvailablePercent.  The name was missleading to what statistic was really being provided here.  This is how frequently a thread was almost immediately available.  Meaning we did not have to wait for a running task to finish, nor did we have to create a thread.  **This is a non-backwards compatible change** but should be pretty minor since it only affects people using the statistic tracker.
+* Added a little utility "AsyncVerifier" in order to assist with verifications in unit tests for operations happening in multiple threads.
+* Improved the performance of the TaskExecutorDistributor as described in #56.
+
 ### 0.9 Release - December 24th 2013
 * Dramatic improvements to the content and formatting of the javadocs.
 * Implemented scheduleAtFixedRate in the PriorityScheduledExecutorServiceWrapper.  I was dragging my feet at implementing this because the Threadly design makes this rather inefficient due to gaining efficiency in other areas.  I decided that an inefficient implementation was better than none, so it is now implemented (but be aware that it would be much better to use scheduleWithFixedDelay if possible).
