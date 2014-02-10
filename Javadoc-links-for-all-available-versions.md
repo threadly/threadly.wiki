@@ -1,3 +1,6 @@
+Version 1.0.0 is located at:
+[http://threadly.github.io/threadly/javadocs/1.0.0/index.html](http://threadly.github.io/threadly/javadocs/1.0.0/index.html)
+
 Version 0.9 is located at:
 [http://threadly.github.io/threadly/javadocs/0.9/index.html](http://threadly.github.io/threadly/javadocs/0.9/index.html)
 
