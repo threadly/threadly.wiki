@@ -5,6 +5,8 @@ Threadly uses gradle to handle it's building, unit testing, and javadoc generati
 
 * Use this documentation to download and install gradle: http://www.gradle.org/get-started
 
+_** NOTE **_ if you are using gradle version 2.0 use the gradle-2.0_updates branch to compile
+
 * Once the code checked out and you have gradle installed.  You can compile (and run unit tests) simply by running:
 > gradle build
 the generated jar file is then located at build/libs/
