@@ -1,3 +1,10 @@
+### 1.1.0 Release - March 19th 2013
+A small expansion of the feature set is included in this release, luckily no defects found so far from the 1.0.0 release.  Changes include:
+
+* Scheduling on the SchedulerLimiter or the PrioritySchedulerLimiter now has lower overhead. (particularly under low thread pool load conditions).
+* Added ListenableFutureResult to allow a simple future to return a single result, possibly a result that was produced over multiple threads or just bit by bit asynchronously.
+* Added ListenerHelper to reduce the boiler plate code, and allow you to easily create an object that can register listeners, and then call those listeners when a condition changes.
+
 ### 1.0.0 Release - February 10th 2013
 Because we are trying to get a lot more stable API for the 1.0.0 release we actually ended up changing more than expected.  We focused on simplifying things, and removed a bunch of things we don't think makes sense to support.  We wanted to go ahead and do this now, otherwise we would have to wait till a 2.0.0 release to do these changes.  If for any reason we were incorrect and others found any of the removed features/classes useful, **PLEASE** let us know via an issue so that we can add those features back.
 
