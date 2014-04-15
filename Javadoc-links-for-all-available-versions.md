@@ -1,5 +1,11 @@
-Current development javadocs are located at:
+Current master development javadocs are located at:
 [https://threadly.ci.cloudbees.com/job/threadly-master/javadoc](https://threadly.ci.cloudbees.com/view/Threadly/job/threadly-master/javadoc)
+
+Current unstable development javadocs are located at:
+[https://threadly.ci.cloudbees.com/job/threadly-unstable/javadoc/](https://threadly.ci.cloudbees.com/view/Threadly/job/threadly-unstable/javadoc/)
+
+Version 1.2.0 is located at:
+[http://threadly.github.io/threadly/javadocs/1.2.0/index.html](http://threadly.github.io/threadly/javadocs/1.2.0/index.html)
 
 Version 1.1.0 is located at:
 [http://threadly.github.io/threadly/javadocs/1.1.0/index.html](http://threadly.github.io/threadly/javadocs/1.1.0/index.html)
