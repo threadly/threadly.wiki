@@ -1,11 +1,23 @@
-### 1.1.0 Release - March 19th 2013
+### 1.2.0 Release - April 14th 2014
+Features and changes included in this release:
+
+* Added a feature to FutureUtils, similar to how you used to block till a collection of futures complete.  You can now provided a collection of ListenableFuture's and have a ListenableFuture returned for when all have completed.  This allows you to avoid blocking if you prefer.
+* Added FutureCallback, as well as expanded ListenableFuture to allow "FutureCallback" to be added directly on a future.  Since it is often you want the listener to just be called so you know to get a result, the FutureCallback provides an easy way to get the result (or error) directly.
+* Added "SameThreadSubmitterExecutor".  A simple executor implementation that will just execute on the existing thread that is providing the task.
+* Performance improvements to the TaskExecutorDistributior and the TaskSchedulerDistributor
+* Added ability to get the task queue length for a given thread key in the TaskExecutorDistributior/TaskSchedulerDistributor (but you must construct with a true to enable accurate tracking, otherwise it is an extremely rough estimate).
+* Fixed issue in PrioritySchedulerStatisticTracker where it was not handling the fix for issue #34 correctly
+* Renamed "ListenableFutureResult" to "SettableListenableFuture" (since I think this makes it more obvious what it does).  This is backwards compatible, as the old ListenableFutureResult still exists for now, but will be removed in 2.0.0.
+* Started marking things as deprecated that will be removed in 2.0.0...see issues set for the 2.0.0 milestone to understand what will be removed
+
+### 1.1.0 Release - March 19th 2014
 A small expansion of the feature set is included in this release, luckily no defects found so far from the 1.0.0 release.  Changes include:
 
 * Scheduling on the SchedulerLimiter or the PrioritySchedulerLimiter now has lower overhead. (particularly under low thread pool load conditions).
 * Added ListenableFutureResult to allow a simple future to return a single result, possibly a result that was produced over multiple threads or just bit by bit asynchronously.
 * Added ListenerHelper to reduce the boiler plate code, and allow you to easily create an object that can register listeners, and then call those listeners when a condition changes.
 
-### 1.0.0 Release - February 10th 2013
+### 1.0.0 Release - February 10th 2014
 Because we are trying to get a lot more stable API for the 1.0.0 release we actually ended up changing more than expected.  We focused on simplifying things, and removed a bunch of things we don't think makes sense to support.  We wanted to go ahead and do this now, otherwise we would have to wait till a 2.0.0 release to do these changes.  If for any reason we were incorrect and others found any of the removed features/classes useful, **PLEASE** let us know via an issue so that we can add those features back.
 
 Improvements included in this release:
