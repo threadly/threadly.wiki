@@ -1,3 +1,6 @@
+### 1.3.1 Release - May 14th 2014
+A small patch release to fix issue #85.
+
 ### 1.3.0 Release - May 12th 2014
 This likely will be the last release in the 1.0.0 series.  The only exception would be if any bugs are discovered, in which case a 1.3.1 will be released.  After this release any new features will be in the 2.0.0 line of code.  Improvements/Changes in this release are:
 
