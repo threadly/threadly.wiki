@@ -10,6 +10,7 @@ This release removes previously deprecated API.  In general it is focused around
  * SchedulerLimiter has been replaced by SimpleSchedulerLimiter and SchedulerServiceLimiter (yes, we are back to two classes for this, since we don't know if we will have service features available)
 * Cleaned up unit tests, much much more maintainable for going forward
 * Added new interface "SchedulerServiceInterface" which includes things like "isShutdown" (no longer in the SubmitterExecutorInterface), as well as removing tasks.  Most things implement this interface now, giving great functionality when passing around the interfaces
+* Added "RateLimiterExecutor".  This is a new form of limiter, unlike the others which attempt to limit concurrency (for the use of sub pools).  This one is designed to limit the rate of accessing a resource in a non-blocking way.  Please check out the javadocs, and feel free to file an issue if you have any questions.
 * Added in "SingleThreadScheduler" to provide a simpler, lighter weight version of a scheduler when only one thread is desired.
 
 ### 1.3.1 Release - May 14th 2014
