@@ -1,3 +1,17 @@
+### 2.0.0 Release - May 27th 2014
+This release removes previously deprecated API.  In general it is focused around changing things to keep the project maintainable, but does include some new features.
+
+* Cleaned up code, removed things already marked as deprecated
+ * Can no longer override done in ListenableFutureTask
+ * ListenableFutureResult has been removed (replaced by SettableListenableFuture)
+ * getExecutorForKey in TaskExecutorDistributor has been removed (in favor of getSubmitterForKey)
+ * Removed constructors that don't accept an existing thread pool/executor in TaskExecutorDistributor and TaskSchedulerDistributor have been removed
+ * Functionality in NoThreadScheduler has been moved into "TestableScheduler"...NoThreadScheduler still exists, but it's behavior has been slightly modified (see the javadocs for more details, NoThreadScheduler previously was trying to do both jobs, and did neither well)
+ * SchedulerLimiter has been replaced by SimpleSchedulerLimiter and SchedulerServiceLimiter (yes, we are back to two classes for this, since we don't know if we will have service features available)
+* Cleaned up unit tests, much much more maintainable for going forward
+* Added new interface "SchedulerServiceInterface" which includes things like "isShutdown" (no longer in the SubmitterExecutorInterface), as well as removing tasks.  Most things implement this interface now, giving great functionality when passing around the interfaces
+* Added in "SingleThreadScheduler" to provide a simpler, lighter weight version of a scheduler when only one thread is desired.
+
 ### 1.3.1 Release - May 14th 2014
 A small patch release to fix issue #85.
 
