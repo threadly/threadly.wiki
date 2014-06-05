@@ -1,3 +1,10 @@
+### 2.0.1 Release - June 6th 2014
+Patch release to fix issue covered from pull request #90.
+
+Recurring tasks in the NoThreadScheduler and SingleThreadScheduler may end up injecting themselves ahead of other executions that are added while that task is running (either from that task or from other threads).  This is typically only a problem if the recurring task has a delay of zero (so is constantly running).
+
+This patch fixes that issue.  This existed in some form pre 2.0.0, but with the addition of the SingleThreadScheduler in 2.0.0 we now rely on this functionality more, and I felt that it was important to patch.  If your using a pre 2.0.0 NoThreadScheduler with recurring tasks, I recommend you update to this version.
+
 ### 2.0.0 Release - May 27th 2014
 This release removes previously deprecated API.  In general it is focused around changing things to keep the project maintainable, but does include some new features.
 
