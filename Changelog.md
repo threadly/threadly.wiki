@@ -1,3 +1,15 @@
+### 2.1.0 Release - June 9th 2014
+This release includes a few bug fixes that were a bit more involved and harder to split out for a patch release.  It also includes a few new features and improvements around classes/implementations that already exist.
+
+Changes included in this release:
+* Added StringUtils class.  This is a simple class that was primarily to make things easier for threadly itself, but may be useful to others.
+* Profiler, DebugLogger, and ExceptionUtils now use a system specific line separator.  This is in thanks to StringUtils.
+* Added javadocs for many private/protected implementations (to make following the code and extending the library easier)..these are not included in our released javadocs since we only publish the public API.  But these can be easily found with a small tweak to gradle.
+* Added shutdownNow functionality to the SingleThreadScheduler (and improved shutdown behavior in SingleThreadScheduler).
+* Fixed bug in PrioritySchedulerStatisticTracker.shutdownNow where returned runnables are actually the wrappers we use for stat tracking.  We now unwrap those runnables as the interface is expecting.
+* Fixed bug in PriorityScheduledExecutor.shutdownNow where the "ShutdownRunnable" may be included in the returned list of canceled runnables.  This runnable is used internally as part of the shutdown process, and so should not have been returned to the user.
+* Cleared up difference in behavior with scheduleWithFixedDelay when an exception would occur (in threadly we will continue to run the task, in the implementations of java.util.concurrent.ScheduledExecutorService it will stop recurring executions).  This is now consistent with the behavior that both interfaces expect across the board, as well as better documented in the javadocs.
+
 ### 2.0.1 Release - June 6th 2014
 Patch release to fix issue covered from pull request #90.
 
