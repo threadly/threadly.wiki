@@ -1,6 +1,8 @@
 ## Overview
 Threadly is a collection of utilities to help in concurrent development.  Those tools range from utilities used in the actual code, to utilities in helping to make the code produced more testable.  This library is particularly useful for getting legacy concurrent code under unit test.
 
+Threadly has so many features that we have additional features listed on this page: [https://github.com/threadly/threadly/wiki/Threadly-Features-%28continued%29](https://github.com/threadly/threadly/wiki/Threadly-Features-%28continued%29)
+
 ***
 
 ## General Concurrency Tools
@@ -25,6 +27,10 @@ The design is such so that you create one large pool, and then wrap it in one of
 *    NoThreadScheduler, sometimes even one thread is too many.  This provides you the ability to schedule tasks, or execute tasks on the scheduler, but they wont be run till you call .tick() on the scheduler.  This allows you to control which thread these tasks run on (since you have to explicitly call the .tick()).  A great example of where this could be useful is if you want to schedule tasks which can only run on a GUI thread.  Another example would be in NIO programming, where you want to modify the selector, you can just call .tick() before you call .select() on the selector to apply any modifications you need in a thread safe way (without worrying about blocking).
 
 * ConcurrentArrayList is a thread safe array list that also implements a Dequeue.  It may be better performing than a CopyOnWriteArrayList depending on what the use case is.  It is able to avoid copies for some operations, primarily adding and removing from the ends of a list (and can be tuned for the specific application to possibly make copies very rare).
+
+* FutureUtils provides some nice utilities for working with futures.  A couple of the nice operations are the ability to combine several futures, and either block till all have finished, or get a future which combines all the results for once they have completed.
+
+* ListenerHelper, listeners are a very common design pattern for asynchronous designs.  Although ListenerHelper can only call Runnable's currently, it can be a great way to notify a possible listener that a an operation or state has changed.  I am sure we have all done similar implementations a million times, this is one robust implementation that will hopefully reduce duplicated code in the future.
 
 ***
 
