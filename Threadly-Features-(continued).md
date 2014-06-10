@@ -9,6 +9,8 @@ This page is to describe other features which exist, but are either not as popul
 
 * SameThreadSubmitterExecutor, an implementation of threadly's "SubmitterExecutorInterface" (which extends java.util.concurrent.Executor), where everything that is executed is run on the same thread that submitted the task.  This handles possible exceptions by preventing them from escaping the executor (as often expected when you provide a task to an executor).
 
+* ThrowableSurpressingRunnable, did you know that in java.util.concurrent.ScheduledExecutorService if you throw an exception from a recurring (scheduledAtFixedRate or scheduledWithFixedDelay) runnable the runnable will never run again?  This case, and others may make it useful to easily wrap a runnable so that it is incapable of throwing an exception.  If an exception does get thrown it will be provided to ExceptionUtils.handleException(t) (which will provide it to the UncaughtExceptionHandler if one is set, or print to std err otherwise).
+
 ***
 
 ## Debugging utilities
