@@ -1,3 +1,16 @@
+### 2.2.0 Release - July 8th 2014
+This release included an expansion of features, with only minor bugs found to be fixed since the last release.  The main feature improvements are around making it easier to build event driven listener/callback designs.  Part of this release includes deprecation of some things that were renamed (and will be removed in 3.0.0 release).  Everyone will need to make sure they are at least compliant with this release before going to 3.0.0.
+
+Changes included in this release:
+* Deprecated org.threadly.concurrent.ListenerHelper due to it moving to the new package location: org.threadly.concurrent.event.RunnableListenerHelper.
+* Fixed bug in RunnableListenerHelper where listeners could not be removed from a listener that is executing on the same thread as "callListeners"
+* Added class "ListenerHelper" as a compliment to RunnableListenerHelper.  RunnableListenerHelper is still focused and designed around notifying events where arguments are not necessary (and thus the Runnable interface can be used).  The new ListenerHelper provides a generic and robust implementation for callbacks which can accept ANY interface, with arguments and possibly multiple functions.  I know the names are somewhat confusing as the old ListenerHelper name has been changed to RunnableListenerHelper, and the "ListenerHelper" is now designed around ANY interface.  But I believe this confusion will be short term, as these names better describe what they are doing now.  If people have recommendations for any name changes, you can always file an issue in github.
+* Added a few other classes for handling listeners with different threading possibilities.  "AsyncCallListenerHelper" and "AsyncCallRunnableListenerHelper" will ensure that the call to call the listeners does not block.  These are ideal when there are a LARGE number of listeners, but the listeners are quick to execute.  We also added "DefaultExecutorListenerHelper" and "DefaultExecutorRunnableListenerHelper" add an executor if none was provided when the listener was added, but the submission of the listeners to the executor still occurs on the calling thread.  This has the added feature in that it ensures that any single listener will NOT execute concurrently, despite being submitted to a possibly multi-threaded executor.  This implementation is ideal for when the listeners are very complex/long running.
+* Renamed PriorityScheduledExecutor into the more concise and consistent name "PriorityScheduler" (the old version will be removed in 3.0.0)
+* Renamed PriorityScheduledExecutorServiceWrapper into the more concise and consistent name "PrioritySchedulerServiceWrapper" (the old version will be removed in 3.0.0)
+* More flexible constructor interface for BlockingQueueConsumer (which is backwards compatible obviously, and likely wont be relevant to most people).
+* Improved behavior with detecting concurrent modifications in DynamicDelayQueue's ConsumingIterator
+
 ### 2.1.0 Release - June 9th 2014
 This release includes a few bug fixes that were a bit more involved and harder to split out for a patch release.  It also includes a few new features and improvements around classes/implementations that already exist.
 
