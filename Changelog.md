@@ -10,7 +10,7 @@ Fixes/Improvements:
 * Fixed issue in ExceptionUtils.handleException where it would not use the threads locally set UncaughtExceptionHandler, and instead would defer directly to the "Thread.getDefaultUncaughtExceptionHandler"
 
 ### 2.2.0 Release - July 8th 2014
-This release included an expansion of features, with only minor bugs found to be fixed since the last release.  The main feature improvements are around making it easier to build event driven listener/callback designs.  Part of this release includes deprecation of some things that were renamed (and will be removed in 3.0.0 release).  Everyone will need to make sure they are at least compliant with this release before going to 3.0.0.
+This release included an expansion of features, with only minor bugs found to be fixed since the last release.  The main feature improvements are around making it easier to build event driven listener/callback designs.  Part of this release includes deprecation of some things that were renamed (and will be removed in 3.0.0 release).
 
 Changes included in this release:
 * Deprecated org.threadly.concurrent.ListenerHelper due to it moving to the new package location: org.threadly.concurrent.event.RunnableListenerHelper.
