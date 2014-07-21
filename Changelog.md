@@ -1,3 +1,14 @@
+### 2.3.0 Release - July 21st 2014
+This includes more deprecations/changes that will be non-backwards compatible in 3.0.0 release.  In order to ensure a transition with no breakage to 3.0.0 you need to be using this release with no deprecated API's.  This release includes some MINOR bug fixes that are documented below.  It also includes build system improvements (switch to gradle 2.0 and including the gradle wrapper now).
+
+Fixes/Improvements:
+* Uses gradle 2.0 to compile now, including the wrapper so gradle no longer has to be manually installed.  Build system is more restrictive on code and errors on more types of warnings.
+* Added "ConfigurableThreadFactory"...allowing you to create a ThreadFactory that has the most commonly configured options (thread name prefix, daemon, priority, UncaughtExceptionHandler) easily set.
+* Deprecated ThrowableSurpressingRunnable in favor of ThrowableSuppressingRunnable...just a minor spelling correction here.  The old version will be removed in 3.0.0
+* Fixed constructor defect in TaskSchedulerDistributor where boolean to track the accurateQueueSize was not respected (in the constructor TaskSchedulerDistributor(int expectedParallism, SimpleSchedulerInterface scheduler,  boolean accurateQueueSize))
+* Fixed constructor defect in PrioritySchedulerStatisticTracker where boolean for using daemon threads was not respected (in the constructor PrioritySchedulerStatisticTracker(int corePoolSize, int maxPoolSize, long keepAliveTimeInMs, TaskPriority defaultPriority, long maxWaitForLowPriorityInMs, boolean useDaemonThreads))
+* Fixed issue in ExceptionUtils.handleException where it would not use the threads locally set UncaughtExceptionHandler, and instead would defer directly to the "Thread.getDefaultUncaughtExceptionHandler"
+
 ### 2.2.0 Release - July 8th 2014
 This release included an expansion of features, with only minor bugs found to be fixed since the last release.  The main feature improvements are around making it easier to build event driven listener/callback designs.  Part of this release includes deprecation of some things that were renamed (and will be removed in 3.0.0 release).  Everyone will need to make sure they are at least compliant with this release before going to 3.0.0.
 
