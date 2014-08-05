@@ -1,3 +1,12 @@
+### 2.4.0 Release - August 5th 2014
+This includes some additional minor features for threadly.  There were released under the 2.x version branch because there was not a compelling reason to wait till 3.x.
+
+Improvements and fixes included in this release:
+* Added ExecuteOnGetFutureTask, this is a unique implementation of FutureTask, where it will begin execution on .get() call if it has not already started in the executor.  Thus trying to provide the result from .get() as quick as possible (and freeing up threads from just needlessly blocking).
+* Added ExceptionHandlerInterface to allow threadly to avoid using java's UncaughtExceptionHandler.  Threadly does not allow threads to die from exceptions, and calls info the UncaughtExceptionHandler even when a thread may not die.  This new interface allows you to continue to preserver java's "UncaughtExceptionHandler" behavior, while providing a facility for threadly to notify of when errors occur.
+* Fixed bug where exception thrown from UncaughtExceptionHandler can cause a thread to die and be leaked from the PriorityScheduler thread pool
+* Small changes around how arguments are verifies.  Making the message in the exceptions more regular.
+
 ### 2.3.0 Release - July 21st 2014
 This includes more deprecations/changes that will be non-backwards compatible in 3.0.0 release.  In order to ensure a transition with no breakage to 3.0.0 you need to be using this release with no deprecated API's.  This release includes some MINOR bug fixes that are documented below.  It also includes build system improvements (switch to gradle 2.0 and including the gradle wrapper now).
 
