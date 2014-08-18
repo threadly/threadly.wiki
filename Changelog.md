@@ -1,3 +1,11 @@
+### 2.5.0 Release - August 18th 2014
+This release includes minor changes.  A couple small bug fixes, and a rename of the Task(Executor/Scheduler)Distributor.  Because of that rename, this release includes deprecation of some things, and will be removed in 3.0.0 release.  You will need to be compliant with this release to ensure a smooth transition to 3.0.0 now.
+
+Changes/Fixes included in this release:
+* Renamed TaskExecutorDistributor into KeyDistributedExecutor, and renamed TaskSchedulerDistributor into KeyDistributedScheduler.  The old versions are marked as deprecated in this release (so wont break compatability till 3.0.0).
+* Small fix for the rarely used implementations of PrioritySchedulerServiceWrapper and SingleThreadSchedulerService wrapper where invokeAll, after a timeout, may not have canceled all unfinished tasks.  If we were waiting on a task to finish, and we reached our timeout period, that task would not be canceled (but all other tasks would have been canceled).  So this is only an issue when calling invokeAll with a timeout specified (and not all tasks complete that timeout).
+* Small fix for the arely used implementations of PrioritySchedulerServiceWrapper and SingleThreadSchedulerService wrapper where invokeAny would stop invokations after the first failure.  It now respects that if a failure occurs it continues to try further invokations, until all fail (at which point it throws the last ExecutionException it got).
+
 ### 2.4.0 Release - August 5th 2014
 This includes some additional minor features for threadly.  There were released under the 2.x version branch because there was not a compelling reason to wait till 3.x.
 
