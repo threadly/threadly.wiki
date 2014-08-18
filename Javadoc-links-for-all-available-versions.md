@@ -20,6 +20,8 @@ Version 2.2.0 is located at:
 Version 2.1.0 is located at:
 [http://threadly.github.io/threadly/javadocs/2.1.0/index.html](http://threadly.github.io/threadly/javadocs/2.1.0/index.html)
 
+(version 2.0.1 javadocs do not exist since there were NO api changes, please use 2.0.0 javadocs for this release)
+
 Version 2.0.0 is located at:
 [http://threadly.github.io/threadly/javadocs/2.0.0/index.html](http://threadly.github.io/threadly/javadocs/2.0.0/index.html)
 
