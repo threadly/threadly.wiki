@@ -31,4 +31,10 @@ The design is such so that you create one large pool, and then wrap it in one of
 
 * **SameThreadSubmitterExecutor**, an implementation of threadly's "SubmitterExecutorInterface" (which extends java.util.concurrent.Executor), where everything that is executed is run on the same thread that submitted the task.  This handles possible exceptions by preventing them from escaping the executor (as often expected when you provide a task to an executor).
 
+* **ConfigurableThreadFactory**, A ThreadFactory implementation that allows easy configuration for the commonly needed changes for constructed threads.
+
 * **ThrowableSuppressingRunnable**, did you know that in java.util.concurrent.ScheduledExecutorService if you throw an exception from a recurring (scheduledAtFixedRate or scheduledWithFixedDelay) runnable the runnable will never run again?  This case, and others may make it useful to easily wrap a runnable so that it is incapable of throwing an exception.  If an exception does get thrown it will be provided to ExceptionUtils.handleException(t) (which will provide it to the UncaughtExceptionHandler if one is set, or print to std err otherwise).
+
+* **ExecuteOnGetFutureTask**, A RunnableFuture (aka FutureTask) implementation which starts execution on the .get() call if it has not already started executing in the thread pool.  This way if the result is needed ASAP, and the thread pool has not started execution, we can use the thread which otherwise would have been blocking on the .get() call to perform the execution.
+
+* **AbstractService**, A small abstract implementation to help with building "Services" (either with their own thread, or running on a thread pool) which have a of being constructed, started, then stopped.  It is expected that after stopped, they are never restarted.
