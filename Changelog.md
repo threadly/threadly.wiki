@@ -1,3 +1,17 @@
+### 2.6.0 Release - September 19th 2014
+This will be the last release before releasing the 3.0.0 version!  We plan to release 3.0.0 either on the same day, or shortly after 2.6.0 is released.  If any significant bugs are found, we will release a 2.6.1 patch release, but now new features will be added to the version 2.X line after this release.
+
+This release does include some minor deprecations in the BlockingQueueConsumer, as well as StringUtils.EMPTY.  If you use either of those classes, make sure you are current with this before going to version 3.0.0.
+
+Changes/Improvements included in this release:
+* Changed license from LGPL 3 to Mozzila Public License 2.0 (MPL).  This should have less restrictions for others wanting to use our library.  Particularly less restrictions around static linking, or creating fat jars.  The goal of the project is for anyone who wishes (proprietary or not) to be able to use the license, we just want to ensure that changes and improvements get provided back to the community.  If there are restrictions in the MPL that are not conductive to you, please let us know and we will work to make it work for your needs.
+* Added new class "AbstractService" to help with building services (either with their own thread, or running on a thread pool).  This provides a small generic implementation for services which have a life cycle of being constructed, started, then stopped.  It is expected that after stopped, they are never restarted.
+* Improved performance in PriorityScheduler around low priority tasks.  Specifically avoiding the low priority delay when no threads have been created yet (and thus only a low priority task has been executed).  As well as simplifying the logic when the thread pool has reached the maximum possible thread count (thus also providing some modest speed improvements).
+* Other minor speed improvements in PriorityScheduler by simplifying how and when we need to check if worker threads are running (in part facilitated by using the new "AbstractService").
+* Dramatic javadoc improvements.  Correctly links to referenced functions/code within the javadocs for easier navigation, as well as a few corrections and clarifications.
+* Deprecated StringUtils.EMPTY, a colleague convinced me it is not worth maintaining, so it will be removed in 3.0.0
+* Deprecated the maybeStart in BlockingQueueConsumer.  Instead you should pass in the ThreadFactory at construction time, and then call either start() or startIfNotStarted() (depending on the behavior you want).
+
 ### 2.5.0 Release - August 18th 2014
 This release includes minor changes.  A couple small bug fixes, and a rename of the Task(Executor/Scheduler)Distributor.  Because of that rename, this release includes deprecation of some things, and will be removed in 3.0.0 release.  You will need to be compliant with this release to ensure a smooth transition to 3.0.0 now.
 
