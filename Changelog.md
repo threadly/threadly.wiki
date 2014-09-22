@@ -1,3 +1,17 @@
+### 3.0.0 Release - September 22nd 2014
+Right on the heels of the 2.6.0 release, we have 3.0.0.  There are no new features in this release, just the removal of the deprecations from the 2.X release versions.  If you are using version 2.6.0 or newer, the transition to 3.0.0 should require no code modifications.
+
+Changes included in this release:
+
+* Removed previously deprecated Clock.accurateTime in favor of the more consistently named Clock.accurateTimeMillis
+* Removed previously deprecated org.threadly.concurrent.ListenerHelper in favor of the new implementation at org.threadly.concurrent.event.RunnableListenerHelper
+* Removed previously deprecated PriorityScheduledExecutor in favor of the more concisely named "PriorityScheduler"
+* Removed previously deprecated PriorityScheduledExecutorServiceWrapper in favor of the more concisely named "PrioritySchedulerServiceWrapper"
+* Removed previously deprecated ThrowableSurpressingRunnable in favor of the correctly spelled "ThrowableSuppressingRunnable"
+* Removed previously deprecated TaskExecutorDistributor, in favor of the better named KeyDistributedExecutor
+* Removed previously deprecated TaskSchedulerDistributor, in favor of the better named KeyDistributedScheduler
+* Removed previously deprecated StringUtils.EMPTY (no replacement needed, just use "" which is interned at compile time)
+
 ### 2.6.0 Release - September 19th 2014
 This will be the last release before releasing the 3.0.0 version!  We plan to release 3.0.0 either on the same day, or shortly after 2.6.0 is released.  If any significant bugs are found, we will release a 2.6.1 patch release, but now new features will be added to the version 2.X line after this release.
 
