@@ -4,6 +4,8 @@ Current master development javadocs are located at:
 Current unstable development javadocs are located at:
 [https://threadly.ci.cloudbees.com/job/threadly-unstable/javadoc/](https://threadly.ci.cloudbees.com/view/Threadly/job/threadly-unstable/javadoc/)
 
+Version 3.4.0 is located at:
+[http://threadly.github.io/threadly/javadocs/3.4.0/index.html](http://threadly.github.io/threadly/javadocs/3.4.0/index.html)
 
 Version 3.3.0 is located at:
 [http://threadly.github.io/threadly/javadocs/3.3.0/index.html](http://threadly.github.io/threadly/javadocs/3.3.0/index.html)
@@ -57,12 +59,6 @@ Version 1.1.0 is located at:
 Version 1.0.0 is located at:
 [http://threadly.github.io/threadly/javadocs/1.0.0/index.html](http://threadly.github.io/threadly/javadocs/1.0.0/index.html)
 
-Version 0.9 is located at:
-[http://threadly.github.io/threadly/javadocs/0.9/index.html](http://threadly.github.io/threadly/javadocs/0.9/index.html)
-
-Version 0.8 is located at:
-[http://threadly.github.io/threadly/javadocs/0.8/index.html](http://threadly.github.io/threadly/javadocs/0.8/index.html)
-
-Javadocs are no longer hosted for version 0.7 and older.
+Javadocs are no longer hosted for version 0.9 and older.  If you need those javadocs check the releases page on github and download the javadocs in jar form.
 
 If you need javadocs which are no longer hosted, you can get them from the github releases page here: [https://github.com/threadly/threadly/releases](https://github.com/threadly/threadly/releases).  They can also be downloaded as artifacts from maven central.
