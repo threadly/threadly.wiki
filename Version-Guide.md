@@ -10,4 +10,5 @@ Given a version number MAJOR.MINOR.PATCH, each number increment represents:
  * PATCH - Increments when threadly makes backwards-compatible bug fixes.  These are typically very low risk changes, and should be encouraged to be adopted quickly.  If for some reason a bug fix was high risk, we would increment the "MINOR" version number.
 
 ** NOTE about API backwards compatibility:
+
 Only public API's are considered when being backwards compatible, if you are extending threadly classes you may find more difficulties in upgrading.  In addition interfaces may be expanded at any time (but only reduced in MAJOR api version changes).  So if you are implementing your own versions of threadly interfaces, you may find the need to expand functionality as you update.  For these reasons, if you find yourself needing to either extend our classes to get access to protected functionality, or making your own implementation of interfaces...It's always worth trying to provide us a pull request if you find something you want to extend within threadly.  That way we will take on the burden of maintaining compatibility with your needs.
