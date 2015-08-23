@@ -31,6 +31,8 @@ The design is such so that you create one large pool, and then wrap it in one of
 
 * **ListenerHelper and RunnableListenerHelper**, listeners are a very common design pattern for asynchronous designs. ListenerHelper helps in building these designs (no matter what the interface for the listeners is), RunnableListenerHelper is a very efficent implementation designed around the common "Runnable" interface.  I am sure we have all done similar implementations a million times, this is one robust implementation that will hopefully reduce duplicated code in the future.  In addition there are varriants of these, "AsyncCallListenerHelper", and "DefaultExecutorListenerHelper" (the same exists for the Runnable version as well) which allow different threading designs around how listeners are called.
 
+* **InvocationTee** Though useful in many ways besides concurrent design, this class uses ListenerHelper to make it easy to multiple invocations to multiple instances of a given interface.
+
 * **ConcurrentArrayList** is a thread safe array list that also implements a Dequeue.  It may be better performing than a CopyOnWriteArrayList depending on what the use case is.  It is able to avoid copies for some operations, primarily adding and removing from the ends of a list (and can be tuned for the specific application to possibly make copies very rare).
 
 * **RunnableChain**, if you have many runnables that are ready to run, why not chain them together?  This way there is no synchronization, thread releasing and re-acquiring between runnables.  Thus allowing possible optimizations.
