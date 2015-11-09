@@ -17,6 +17,8 @@ If you need a thread pool that implements java.util.concurrent.ScheduledExecutor
 
 The other large difference compared to ScheduledThreadPoolExecutor is that the pool size is adjustable at runtime.  In ScheduledThreadPoolExecutor you can only provide one size, and that pool can grow, but never shrink once started.  In this implementation you construct with a start size, and if you ever want to adjust the size it can be done at any point with calls to "setPoolSize".  This will NEVER interrupt or stop running tasks, but as they finish the threads will be destroyed.
 
+A code example of using the PriorityScheduler can be seen here: [https://github.com/threadly/threadly_examples/blob/master/src/main/java/org/threadly/examples/features/PrioritySchedulerExample.java](https://github.com/threadly/threadly_examples/blob/master/src/main/java/org/threadly/examples/features/PrioritySchedulerExample.java)
+
 * **ExecutorQueueLimitRejector, SubmitterSchedulerQueueLimitRejector and SchedulerServiceQueueLimitRejector** - Wraps an executor/scheduler to limit how many queued tasks can exist until RejectedExecutionExceptions are thrown.  This can be independent of the pools limit, allowing differently tracked limits to different parts of the system, while using the same backing pool.
 
 * **ExecutorLimiter, SubmitterSchedulerLimiter, and SchedulerServiceLimiter** - These are designed so you can control the amount of concurrency in different parts of code, while still taking maximum benefit of having one large thread pool.
