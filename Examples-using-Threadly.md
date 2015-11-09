@@ -25,3 +25,6 @@ Once you have the code checked out, and compiled using gradle (via the [same met
 You can provide any where from 1 to thousands of numbers to test.  All numbers will be tested in parallel (so the results of the provided numbers may not be in the order you provided them in the command line).  The fewer the numbers of course, the faster the result will be calculated.
 
 Once the application starts, you can click and hold as you move the mouse to select an area of the fractal to zoom into.  You can right click to reset to the full view of the fractal.
+
+##Threadly Class Examples
+Some of the major API classes of Threadly have example usage code written. They are located in the examples repository in the [examples features package](https://github.com/threadly/threadly_examples/tree/master/src/main/java/org/threadly/examples/features).
