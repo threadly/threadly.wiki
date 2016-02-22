@@ -19,6 +19,10 @@ The other large difference compared to ScheduledThreadPoolExecutor is that the p
 
 A code example of using the PriorityScheduler can be seen here: [https://github.com/threadly/threadly_examples/blob/master/src/main/java/org/threadly/examples/features/PrioritySchedulerExample.java](https://github.com/threadly/threadly_examples/blob/master/src/main/java/org/threadly/examples/features/PrioritySchedulerExample.java)
 
+* **UnfairExecutor** - A specialty executor, sacrificing fairness for speed.
+
+This executor is primarily designed for work loads where there is lots of small, EQUALLY SIZED tasks, where execution order is not important, but instead speed is desired.  Because of it's internal design this executor will gain the most from systems with > 4 cores, as cores increase the gains also increase.  This can achieve anywhere from 2x to 15x (or more) from java.util.concurrent.ThreadPoolExecutor.  Because of it's nature if you want to use this Executor, you should read the javadocs carefully.
+
 * **ExecutorQueueLimitRejector, SubmitterSchedulerQueueLimitRejector and SchedulerServiceQueueLimitRejector** - Wraps an executor/scheduler to limit how many queued tasks can exist until RejectedExecutionExceptions are thrown.  This can be independent of the pools limit, allowing differently tracked limits to different parts of the system, while using the same backing pool.
 
 * **ExecutorLimiter, SubmitterSchedulerLimiter, and SchedulerServiceLimiter** - These are designed so you can control the amount of concurrency in different parts of code, while still taking maximum benefit of having one large thread pool.
