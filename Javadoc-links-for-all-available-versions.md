@@ -5,6 +5,9 @@ Current unstable development javadocs are located at:
 [https://threadly.ci.cloudbees.com/job/threadly-unstable/javadoc/](https://threadly.ci.cloudbees.com/view/Threadly/job/threadly-unstable/javadoc/)
 
 
+Version 4.7.1 is located at:
+[http://threadly.github.io/threadly/javadocs/4.7.1/index.html](http://threadly.github.io/threadly/javadocs/4.7.1/index.html)
+
 Version 4.6.3 is located at:
 [http://threadly.github.io/threadly/javadocs/4.6.3/index.html](http://threadly.github.io/threadly/javadocs/4.6.3/index.html)
 
