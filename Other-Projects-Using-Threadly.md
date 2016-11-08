@@ -4,9 +4,9 @@
 
 [litesockets](https://github.com/threadly/litesockets) is a NIO socket library also under the threadly name.  It uses threadly's KeyDristributedExecutor to control the threading for clients in a unique way.  Each connection appears to be single threaded, but in fact is backed by a thread pool.
 
-Threadly's PriorityScheduler and other features are used within several production components for the [FullContact Organization](https://github.com/FullContact).
+Threadly's PriorityScheduler, UnfairExecutor, SingleThreadScheduler, TestableScheduler, Watchdog, FutureUtils, Clock, limiter pool wrappers, and other features are used within several production components for the [FullContact Organization](https://github.com/FullContact).
 
-Another organization which makes use of our PriorityScheduler, KeyDistributedExecutor, and other threadly features quite intensely is the [ReadyTalk Organization](https://github.com/ReadyTalk).
+Another organization which makes use of our PriorityScheduler, KeyDistributedExecutor, TestableScheduler, and other threadly features quite intensely is the [ReadyTalk Organization](https://github.com/ReadyTalk).
 
 If you have a project that uses threadly, feel free to add it to this page.
 
