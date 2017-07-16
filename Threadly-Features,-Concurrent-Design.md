@@ -57,8 +57,10 @@ The design is such so that you create one large pool, and then wrap it in one of
 
 * **ExecuteOnGetFutureTask**, A RunnableFuture (aka FutureTask) implementation which starts execution on the .get() call if it has not already started executing in the thread pool.  This way if the result is needed ASAP, and the thread pool has not started execution, we can use the thread which otherwise would have been blocking on the .get() call to perform the execution.
 
-* **ChainedRunnableListenableFuture**, This Future/Runnable implementation allows you to chain work to other ListenableFuture's which already were submitted to the thread pool.  For large quantities, of semi-long running tasks this can dramatically improve performance because the thread can continue to do more and more execution without having to release the thread back to the pool and getting another task.  There are of course concerns with stack overflows, and heap usage (which can possibly be helped with additionally using the "ClearOnGetSettableListenableFuture").  So you should read the javadocs and make sure you understand what is going on before doing this.
+* **ReschedulingOperation**, A task which can recur with a given delay, but only when it is signaled that work is available to run.  Because the task remains dormant if it's not singled to run, it can be a way to simplify the need to remove / cancel / otherwise free up a task for GC.
 
 * **Watchdog** and **WatchdogCache**, this class allows you to provide a Future to them and ensure that they complete in time.  If they do not complete then a .cancel(boolean) will be invoked to cancel (and interrupt if constructed to do so).  This can be used for all sorts of timeout situations which may need to be handled.
 
 * **AbstractService**, A small abstract implementation to help with building "Services" (either with their own thread, or running on a thread pool) which have a of being constructed, started, then stopped.  It is expected that after stopped, they are never restarted.
+
+* **Poller**, A tool for converting polling behavior into async / future based behavior.  Poller is able to avoid the need to create a thread for converting a conventional `java.util.concurrent.Future` into a `org.threadly.concurrent.future.ListenableFuture`.
