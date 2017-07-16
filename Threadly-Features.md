@@ -17,7 +17,7 @@ The bulk of the features for threadly fall into this category.  A high level ove
 ## Utilities for debugging concurrent applications
 Debugging concurrency can be pretty tricky.  Threadly provides a couple of tools for both understanding where bottlenecks exist, as well as debugging possible race conditions.
 
-[https://github.com/threadly/threadly/wiki/Threadly-Features,-Debuging-Utilities](https://github.com/threadly/threadly/wiki/Threadly-Features,-Debuging-Utilities)
+[https://github.com/threadly/threadly/wiki/Threadly-Features,-Debugging-Utilities](https://github.com/threadly/threadly/wiki/Threadly-Features,-Debugging-Utilities)
 
 ## Utilities for unit testing concurrent applications
 Unit testing concurrent applications can be tricky.  Things now happen asynchronously, and so it can be hard to control both the test, as well as the application.  Threadly provides some tools which it uses heavily in verifying it's own design, but has proven to be very useful in unit testing other applications concurrent designs as well.
