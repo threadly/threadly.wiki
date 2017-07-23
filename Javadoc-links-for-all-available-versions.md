@@ -4,6 +4,10 @@ Current master development javadocs are located at:
 Current unstable development javadocs are located at:
 [https://threadly.ci.cloudbees.com/job/threadly-unstable/javadoc/](https://threadly.ci.cloudbees.com/view/Threadly/job/threadly-unstable/javadoc/)
 
+
+Version 5.2 is located at:
+[http://threadly.github.io/threadly/javadocs/5.2/index.html](http://threadly.github.io/threadly/javadocs/5.2/index.html)
+
 Version 5.1 is located at:
 [http://threadly.github.io/threadly/javadocs/5.1/index.html](http://threadly.github.io/threadly/javadocs/5.1/index.html)
 
