@@ -8,7 +8,7 @@ Current unstable development javadocs are located at:
 Version 5.10 is located at:
 [http://threadly.github.io/threadly/javadocs/5.10/index.html](http://threadly.github.io/threadly/javadocs/5.10/index.html)
 
-NO API CHANGES IN 5.9
+NO API / JAVADOC CHANGES IN 5.9
 
 Version 5.8 is located at:
 [http://threadly.github.io/threadly/javadocs/5.8/index.html](http://threadly.github.io/threadly/javadocs/5.8/index.html)
@@ -19,7 +19,7 @@ Version 5.7 is located at:
 Version 5.6 is located at:
 [http://threadly.github.io/threadly/javadocs/5.6/index.html](http://threadly.github.io/threadly/javadocs/5.6/index.html)
 
-No javadoc changes in 5.5
+NO API / JAVADOC CHANGES IN 5.5
 
 Version 5.4 is located at:
 [http://threadly.github.io/threadly/javadocs/5.4/index.html](http://threadly.github.io/threadly/javadocs/5.4/index.html)
