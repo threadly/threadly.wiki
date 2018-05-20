@@ -1,10 +1,3 @@
-Current master development javadocs are located at:
-[https://threadly.ci.cloudbees.com/job/threadly-master/javadoc](https://threadly.ci.cloudbees.com/view/Threadly/job/threadly-master/javadoc)
-
-Current unstable development javadocs are located at:
-[https://threadly.ci.cloudbees.com/job/threadly-unstable/javadoc/](https://threadly.ci.cloudbees.com/view/Threadly/job/threadly-unstable/javadoc/)
-
-
 NO API / JAVADOC CHANGES IN 5.21
 
 Version 5.20 is located at:
