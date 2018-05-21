@@ -8,7 +8,6 @@ Welcome to the threadly wiki!
 Then you will need to get the compiled library jar via one of these methods (in decreasing order of stability):
 * [Downloading the latest stable release](https://github.com/threadly/threadly/wiki/Downloading-and-getting-the-latest-stable-release)
 * [Downloading snapshot artifacts from maven repository](https://github.com/threadly/threadly/wiki/Getting-the-latest-snapshot-artifacts)
-* [Get the latest artifact from CloudBees](https://github.com/threadly/threadly/wiki/Using-CloudBees-to-get-current-development-work) (these are built on every commit to master and unstable_staging)
 * [Compiling from source](https://github.com/threadly/threadly/wiki/Building-and-Compiling)
 
 ***
