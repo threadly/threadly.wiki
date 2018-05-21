@@ -2,7 +2,7 @@ Threadly's versions are a pretty simple model.  Artifacts with -SNAPSHOT are cur
 
 Starting with version 5.0, we switched to using a two digit versioning.  This takes the "Semantic Versioning" (described below since 1.0.0), but combines the PATCH and MINOR version into the last number.  The reason for this change is that in the years we have found no stability or other behavior characteristics which needs to be described by this last digit.  In addition we often times would find ourselves waiting on releasing minor changes because we don't want to increment that middle digit.  In summary, there was no reason to communicate out a difference between a MINOR and PATCH release.
 
-Starting with version 1.0.0, we switched to using "Semantic Versioning" (with some minor tweaks).  This makes it easy to know exactly what level of effort and risk is included in any version change.  The version numbers now represent the following:
+From version 1.0.0 up till 5.0, "Semantic Versioning" (with some minor tweaks) was used.  This made it easy to know exactly what level of effort and risk is included in any version change.  The version numbers now represent the following:
 
 Given a version number MAJOR.MINOR.PATCH, each number increment represents:
  * MAJOR - Increments when threadly makes incompatible public API changes.  If a developer is dependent on those API's they must change their software.
