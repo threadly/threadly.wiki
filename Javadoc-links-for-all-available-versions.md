@@ -1,3 +1,5 @@
+Version 5.25 is located at:
+[http://threadly.github.io/threadly/javadocs/5.25/index.html](http://threadly.github.io/threadly/javadocs/5.25/index.html)
 
 NO API / JAVADOC CHANGES IN 5.24
 
