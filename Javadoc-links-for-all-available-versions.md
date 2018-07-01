@@ -1,3 +1,6 @@
+Version 5.26 is located at:
+[http://threadly.github.io/threadly/javadocs/5.26/index.html](http://threadly.github.io/threadly/javadocs/5.26/index.html)
+
 Version 5.25 is located at:
 [http://threadly.github.io/threadly/javadocs/5.25/index.html](http://threadly.github.io/threadly/javadocs/5.25/index.html)
 
