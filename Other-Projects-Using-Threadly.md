@@ -1,5 +1,7 @@
 [Threadly_Examples](https://github.com/threadly/threadly/wiki/Examples-using-Threadly) is a good place to start to look at some example implementations using threadly.
 
+[auroraArc](https://github.com/threadly/auroraArc) A JDBC driver for Amazon's Aurora databases, providing high reliability during fail over and easy secondary read server usage.
+
 [ambush](https://github.com/threadly/ambush) A load testing library also released under the threadly name.  This tool uses threadly extensively for it's threading design and backing.
 
 [litesockets](https://github.com/threadly/litesockets) is a NIO socket library also under the threadly name.  It uses threadly's KeyDristributedExecutor to control the threading for clients in a unique way.  Each connection appears to be single threaded, but in fact is backed by a thread pool.
