@@ -4,13 +4,14 @@
 
 [litesockets](https://github.com/threadly/litesockets) is a NIO socket library also under the threadly name.  It uses threadly's KeyDristributedExecutor to control the threading for clients in a unique way.  Each connection appears to be single threaded, but in fact is backed by a thread pool.
 
-Threadly's PriorityScheduler, UnfairExecutor, SingleThreadScheduler, TestableScheduler, Watchdog, FutureUtils, Clock, limiter pool wrappers, and other features are used within several production components for the [FullContact Organization](https://github.com/FullContact).
+Threadly's PriorityScheduler, UnfairExecutor, SingleThreadScheduler, TestableScheduler, Watchdog, FutureUtils (as well as extensive other ListenableFuture use), Clock, limiter pool wrappers, and MANY other features are used within several production components for the [FullContact Organization](https://github.com/FullContact).
 
 Another organization which makes use of our PriorityScheduler, KeyDistributedExecutor, TestableScheduler, and other threadly features quite intensely is the [ReadyTalk Organization](https://github.com/ReadyTalk).
 
 If you have a project that uses threadly, feel free to add it to this page.
 
 Some additional github projects using threadly are:
+* [deeplearning4j](https://github.com/deeplearning4j/deeplearning4j) - Machine learning / deep learning library that uses threadly pools
 * [HomeRunDVR](https://github.com/jentfoo/HomeRunDVR) - DVR app that you schedule a recording, and then the app records the video stream from a HDHomeRun box.
 * [JFileAnalyzer](https://github.com/jentfoo/JFileAnalyzer) - Tool for in parallel crawling directories and analyzing the files (for duplicated files, duplicated directories, and more).
 * [XboxMediaProcessor](https://github.com/jentfoo/XboxMediaProcessor) - Tool for converting videos to be playable on the xbox 360.
