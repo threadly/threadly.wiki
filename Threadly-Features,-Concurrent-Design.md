@@ -25,7 +25,7 @@ A code example of using the `PriorityScheduler` can be seen here: [https://githu
 
 A specialty executor, sacrificing fairness for speed.
 
-This executor is primarily designed for work loads where there is lots of small, EQUALLY SIZED tasks, where execution order is not important, but instead speed is desired.  Because of it's internal design this executor will gain the most from systems with > 4 cores, as cores increase the gains also increase.  This can achieve anywhere from 2x to 15x (or more) from java.util.concurrent.ThreadPoolExecutor.  Because of it's nature if you want to use this Executor, you should read the javadocs carefully.
+This executor is primarily designed for work loads where there is lots of small, EQUALLY SIZED tasks, where execution order is not important, but instead speed is desired.  Because of it's internal design this executor will gain the most from systems with > 4 cores, as cores increase the gains also increase.  This can achieve anywhere from 2x to 15x (or more) from `java.util.concurrent.ThreadPoolExecutor`.  Because of it's nature if you want to use this Executor, you should read the javadocs carefully.
 
 * **ExecutorQueueLimitRejector, SubmitterSchedulerQueueLimitRejector and SchedulerServiceQueueLimitRejector**
 
@@ -95,7 +95,9 @@ A task which can recur with a given delay, but only when it is signaled that wor
 
 * **Watchdog** and **WatchdogCache**
 
-This class allows you to provide a Future to them and ensure that they complete in time.  If they do not complete then a .cancel(boolean) will be invoked to cancel (and interrupt if constructed to do so).  This can be used for all sorts of timeout situations which may need to be handled.
+This class allows you to provide a Future to them and ensure that they complete in time.  If they do not complete then a `.cancel(boolean)` will be invoked to cancel (and interrupt if constructed to do so).  This can be used for all sorts of timeout situations which may need to be handled.
+
+Using `CancelDebuggingListenableFuture` with this can help provide more details as to why a future has not completed when `Watchdog` is forced to `cancel` it.
 
 * **AbstractService**
 
