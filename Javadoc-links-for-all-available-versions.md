@@ -1,3 +1,6 @@
+Version 5.30 is located at:
+[http://threadly.github.io/threadly/javadocs/5.30/index.html](http://threadly.github.io/threadly/javadocs/5.30/index.html)
+
 NO API / JAVADOC CHANGES IN 5.29
 
 Version 5.28 is located at:
