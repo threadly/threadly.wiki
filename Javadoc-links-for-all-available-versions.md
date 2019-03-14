@@ -1,4 +1,7 @@
 
+Version 5.34 is located at:
+[http://threadly.github.io/threadly/javadocs/5.34/index.html](http://threadly.github.io/threadly/javadocs/5.34/index.html)
+
 Version 5.33 is located at:
 [http://threadly.github.io/threadly/javadocs/5.33/index.html](http://threadly.github.io/threadly/javadocs/5.33/index.html)
 
