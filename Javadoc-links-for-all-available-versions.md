@@ -1,3 +1,9 @@
+Version 5.41 is located at:
+[http://threadly.github.io/threadly/javadocs/5.41/index.html](http://threadly.github.io/threadly/javadocs/5.41/index.html)
+
+Version 5.40 is located at:
+[http://threadly.github.io/threadly/javadocs/5.40/index.html](http://threadly.github.io/threadly/javadocs/5.40/index.html)
+
 Version 5.39 is located at:
 [http://threadly.github.io/threadly/javadocs/5.39/index.html](http://threadly.github.io/threadly/javadocs/5.39/index.html)
 
