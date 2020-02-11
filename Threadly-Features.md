@@ -20,6 +20,8 @@ Debugging concurrency can be pretty tricky.  Threadly provides a couple of tools
 [https://github.com/threadly/threadly/wiki/Threadly-Features,-Debugging-Utilities](https://github.com/threadly/threadly/wiki/Threadly-Features,-Debugging-Utilities)
 
 ## Utilities for unit testing concurrent applications
+Starting in 6.0 this is now provided by the threadly-test artifact: https://github.com/threadly/threadly-test
+
 Unit testing concurrent applications can be tricky.  Things now happen asynchronously, and so it can be hard to control both the test, as well as the application.  Threadly provides some tools which it uses heavily in verifying it's own design, but has proven to be very useful in unit testing other applications concurrent designs as well.
 
-[https://github.com/threadly/threadly/wiki/Threadly-Features,-Unit-Testing](https://github.com/threadly/threadly/wiki/Threadly-Features,-Unit-Testing)
+[https://github.com/threadly/threadly-test/wiki/Threadly-Features,-Unit-Testing](https://github.com/threadly/threadly-test/wiki/Threadly-Features,-Unit-Testing)
