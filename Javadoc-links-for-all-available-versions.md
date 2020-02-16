@@ -1,3 +1,6 @@
+Version 6.0 is located at:
+[http://threadly.github.io/site/javadocs/threadly/6.0/index.html](http://threadly.github.io/site/javadocs/threadly/6.0/index.html)
+
 Version 5.43 is located at:
 [http://threadly.github.io/site/javadocs/threadly/5.43/index.html](http://threadly.github.io/site/javadocs/threadly/5.43/index.html)
 
