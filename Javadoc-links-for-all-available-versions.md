@@ -1,3 +1,9 @@
+Version 6.2 is located at:
+[http://threadly.github.io/site/javadocs/threadly/6.2/index.html](http://threadly.github.io/site/javadocs/threadly/6.2/index.html)
+
+Version 6.1 is located at:
+[http://threadly.github.io/site/javadocs/threadly/6.1/index.html](http://threadly.github.io/site/javadocs/threadly/6.1/index.html)
+
 Version 6.0 is located at:
 [http://threadly.github.io/site/javadocs/threadly/6.0/index.html](http://threadly.github.io/site/javadocs/threadly/6.0/index.html)
 
