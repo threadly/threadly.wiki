@@ -1,5 +1,19 @@
 This page is to help with how to transition between major versions.  It's still recommended to check the linked X.0 release notes to see new features or improvements (which are omitted from this guide).  In addition this guide is designed to cover only popular use cases to maintain brevity, if something seems missing check the linked release notes for the complete details.
 
+## 6.X -> 7.X
+[https://github.com/threadly/threadly/releases/tag/release-7.0](https://github.com/threadly/threadly/releases/tag/release-7.0)
+* Minimum JDK version was increased to 11
+
+* One of `ConfigurableThreadFactory`'s constructors has been removed, supplying an additional `null` argument at the end will match 6.X's functionality
+
+* The above constructor change was also applied to `ThreadReferencingThreadFactory`.  Supplying an additional `null` argument at the end will match 6.X's functionality
+
+* `new SameThreadSubmitterExecutor()` should be replaced with `SameThreadSubmitterExecutor.instance()`
+
+* In `Profiler` invocations of `dump` where boolean `dumpIndividualThreads` is specified, now an additional argument  must be specified for the minimum number of times a stack had to be witnessed before it was reported.  Specifying an argument of `1` at the end will match 6.X's functionality.
+
+* `UnsafeAccess` was removed without replacement to comply with JDK 17 support
+
 ## 5.X -> 6.X
 [https://github.com/threadly/threadly/releases/tag/release-6.0](https://github.com/threadly/threadly/releases/tag/release-6.0)
 
