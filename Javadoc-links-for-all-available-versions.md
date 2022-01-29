@@ -1,5 +1,8 @@
 
 
+Version 7.0 is located at:
+[http://threadly.github.io/site/javadocs/threadly/7.0/index.html](http://threadly.github.io/site/javadocs/threadly/7.0/index.html)
+
 Version 6.7 is located at:
 [http://threadly.github.io/site/javadocs/threadly/6.7/index.html](http://threadly.github.io/site/javadocs/threadly/6.7/index.html)
 
