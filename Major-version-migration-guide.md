@@ -1,8 +1,12 @@
 This page is to help with how to transition between major versions.  It's still recommended to check the linked X.0 release notes to see new features or improvements (which are omitted from this guide).  In addition this guide is designed to cover only popular use cases to maintain brevity, if something seems missing check the linked release notes for the complete details.
 
+Feel free to join us on our [Zulip Chat](https://threadly.zulipchat.com/) or file an issue on GitHub.
+
 ## 6.X -> 7.X
 [https://github.com/threadly/threadly/releases/tag/release-7.0](https://github.com/threadly/threadly/releases/tag/release-7.0)
 * Minimum JDK version was increased to 11
+
+* `ListenableFutureTask` no longer supports a recurring or repeating mode of operation.  Because of that the `boolean` to define the mode is no longer accepted.  If you previously were passing a `false` for this argument it can be simply removed.  If recurring execution is needed this can be hacked in easily, and is available within the compatibility package.
 
 * One of `ConfigurableThreadFactory`'s constructors has been removed, supplying an additional `null` argument at the end will match 6.X's functionality
 
